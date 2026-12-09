@@ -16,7 +16,7 @@ void main() async {
   // Initialize Google Sign-In for Mobile only. Web uses Firebase Auth directly.
   if (!kIsWeb) {
     const String webClientId =
-        '1023766623042-8ubo7d538s6k60o6f65p4i9cg0j5en6f.apps.googleusercontent.com';
+        '6785943707-ngq0vqlr70tm4dnr2nu7re45j5f06re2.apps.googleusercontent.com';
     await GoogleSignIn.instance.initialize(
       serverClientId: webClientId,
     );
