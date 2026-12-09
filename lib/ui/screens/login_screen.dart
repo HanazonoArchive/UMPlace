@@ -18,6 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       final userCreds = await AuthService().signInWithGoogle();
+      if (!mounted) return;
       if (userCreds == null) {
         // User canceled the sign-in
         setState(() {
@@ -28,17 +29,16 @@ class _LoginScreenState extends State<LoginScreen> {
 
       // Successfully signed in, the AuthGate will automatically handle the routing!
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(e.toString().replaceAll('Exception: ', '')),
-            backgroundColor: const Color(0xFFB11A23),
-          ),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceAll('Exception: ', '')),
+          backgroundColor: const Color(0xFFB11A23),
+        ),
+      );
     }
   }
 

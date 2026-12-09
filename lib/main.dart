@@ -18,7 +18,6 @@ void main() async {
     const String webClientId =
         '1023766623042-8ubo7d538s6k60o6f65p4i9cg0j5en6f.apps.googleusercontent.com';
     await GoogleSignIn.instance.initialize(
-      clientId: webClientId,
       serverClientId: webClientId,
     );
   }

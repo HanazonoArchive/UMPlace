@@ -24,7 +24,23 @@ class AuthService {
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
   // Sign In with Google
-  Future<UserCredential?> signInWithGoogle() async {
+  Future<UserCredential?> signInWithGoogle() => _signInWithGoogle();
+
+  // Sign Out - fully clears the session so a different account can be used
+  Future<void> signOut() async {
+    if (!kIsWeb) {
+      await _googleSignIn.signOut();
+    }
+    await _auth.signOut();
+  }
+
+  // Sign In with Google (forces account picker every time)
+  Future<UserCredential?> signInWithGoogleFresh() =>
+      _signInWithGoogle(forceAccountPicker: true);
+
+  Future<UserCredential?> _signInWithGoogle({
+    bool forceAccountPicker = false,
+  }) async {
     try {
       UserCredential userCredential;
 
@@ -36,7 +52,10 @@ class AuthService {
         googleProvider.setCustomParameters({'prompt': 'select_account'});
         userCredential = await _auth.signInWithPopup(googleProvider);
       } else {
-        // Mobile: Use Google Sign-In package (using the available instance/authenticate API)
+        // Mobile: Use Google Sign-In package (Credential Manager API)
+        if (forceAccountPicker) {
+          await _googleSignIn.signOut();
+        }
         final googleUser = await _googleSignIn.authenticate();
 
         final googleAuth = googleUser.authentication;
@@ -58,72 +77,30 @@ class AuthService {
       }
 
       return userCredential;
-    } catch (e) {
-      final errorStr = e.toString();
-      if (e is FirebaseAuthException &&
-          (e.code == 'popup-closed-by-user' ||
-           e.code == 'cancelled-popup-request')) {
-        return null;
-      }
-      if (errorStr.contains('popup-closed-by-user') ||
-          errorStr.contains('cancelled-popup-request') ||
-          errorStr.contains('sign_in_canceled') ||
-          errorStr.contains('12501')) {
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'popup-closed-by-user' ||
+          e.code == 'cancelled-popup-request') {
         return null;
       }
       rethrow;
-    }
-  }
-
-  // Sign Out - fully clears the session so a different account can be used
-  Future<void> signOut() async {
-    if (!kIsWeb) {
-      await _googleSignIn.signOut();
-    }
-    await _auth.signOut();
-  }
-
-  // Sign In with Google (forces account picker every time)
-  Future<UserCredential?> signInWithGoogleFresh() async {
-    try {
-      UserCredential userCredential;
-
-      if (kIsWeb) {
-        // Web: Use setCustomParameters to force account selection
-        final googleProvider = GoogleAuthProvider();
-        googleProvider.addScope('email');
-        googleProvider.addScope('profile');
-        googleProvider.setCustomParameters({'prompt': 'select_account'});
-        userCredential = await _auth.signInWithPopup(googleProvider);
-      } else {
-        // Mobile: Use Google Sign-In package (using the available instance/authenticate API)
-        final googleUser = await _googleSignIn.authenticate();
-
-        final googleAuth = googleUser.authentication;
-        final OAuthCredential credential = GoogleAuthProvider.credential(
-          idToken: googleAuth.idToken,
-        );
-
-        userCredential = await _auth.signInWithCredential(credential);
-      }
-
-      // Check the email domain
-      final email = userCredential.user?.email ?? '';
-      if (!email.endsWith(requiredDomain)) {
-        await signOut();
-        throw Exception(
-          'Access Denied. You must use a $requiredDomain email address.',
-        );
-      }
-
-      return userCredential;
-    } catch (e) {
-      final errorStr = e.toString();
-      if (e is FirebaseAuthException &&
-          (e.code == 'popup-closed-by-user' ||
-           e.code == 'cancelled-popup-request')) {
+    } on GoogleSignInException catch (e) {
+      final desc = e.description ?? '';
+      // Android Credential Manager surfaces GMS OAuth rejection ([16] Account reauth failed)
+      // as GetCredentialCancellationException rather than a user-initiated cancel.
+      if (e.code == GoogleSignInExceptionCode.canceled &&
+          !desc.contains('[16]') &&
+          !desc.toLowerCase().contains('reauth')) {
         return null;
       }
+      if (desc.contains('[16]') || desc.toLowerCase().contains('reauth')) {
+        throw Exception(
+          'Google Sign-In configuration error (code 16: Account reauth failed). '
+          'Verify this build\'s SHA-1 fingerprint is registered in Firebase Console.',
+        );
+      }
+      rethrow;
+    } catch (e) {
+      final errorStr = e.toString();
       if (errorStr.contains('popup-closed-by-user') ||
           errorStr.contains('cancelled-popup-request') ||
           errorStr.contains('sign_in_canceled') ||
