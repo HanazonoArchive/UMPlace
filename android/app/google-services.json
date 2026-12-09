@@ -1,42 +1,85 @@
 {
   "project_info": {
-    "project_number": "1023766623042",
-    "project_id": "umplace-23d57",
-    "storage_bucket": "umplace-23d57.firebasestorage.app"
+    "project_number": "6785943707",
+    "project_id": "fir-signinemail",
+    "storage_bucket": "fir-signinemail.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1023766623042:android:f638bb378d1a3211af0edb",
+        "mobilesdk_app_id": "1:6785943707:android:6b0cc3a79548a5b87f1e3e",
         "android_client_info": {
-          "package_name": "com.example.umplace"
+          "package_name": "com.example.labexam2_lastname"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1023766623042-n2u8muucp8psu7gvvdg4iaon2m5ikfq5.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.umplace",
-            "certificate_hash": "98e5a412425ba9351e9d68f0b01bb761c00f408c"
-          }
-        },
-        {
-          "client_id": "1023766623042-8ubo7d538s6k60o6f65p4i9cg0j5en6f.apps.googleusercontent.com",
+          "client_id": "6785943707-ngq0vqlr70tm4dnr2nu7re45j5f06re2.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDSPLmmAWjV7ag7i1vuKPLkG9qwPKHkdTg"
+          "current_key": "AIzaSyB3M11lTKuiFROPDOJWqEvSsd5gdD1iknc"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "1023766623042-8ubo7d538s6k60o6f65p4i9cg0j5en6f.apps.googleusercontent.com",
+              "client_id": "6785943707-ngq0vqlr70tm4dnr2nu7re45j5f06re2.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "6785943707-3kmtnirfgsu1n3oqj7kt8lehd4c6k22h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.labexam2Lastname"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:6785943707:android:449122e9f8822e0b7f1e3e",
+        "android_client_info": {
+          "package_name": "um.place"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "6785943707-688jb2vqhupkt9ihlaog2oug5djko0k3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "um.place",
+            "certificate_hash": "4760c6ec3402a353b10dfffd42103117469b4b6d"
+          }
+        },
+        {
+          "client_id": "6785943707-ngq0vqlr70tm4dnr2nu7re45j5f06re2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3M11lTKuiFROPDOJWqEvSsd5gdD1iknc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "6785943707-ngq0vqlr70tm4dnr2nu7re45j5f06re2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "6785943707-3kmtnirfgsu1n3oqj7kt8lehd4c6k22h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.labexam2Lastname"
+              }
             }
           ]
         }
